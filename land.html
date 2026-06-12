@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পাথরে ক্লিক করে লিংকে প্রবেশ করুন</title>
+    <style>
+        .stone-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .stone-link img {
+            width: 200px; /* পাথরের সাইজ প্রয়োজন অনুযায়ী পরিবর্তন করতে পারেন */
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        /* পাথরের উপর মাউস নিলে একটু বড় দেখাবে */
+        .stone-link img:hover {
+            transform: scale(1.05); 
+        }
+        .text {
+            font-family: Arial, sans-serif;
+            margin-top: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stone-container">
+        <!-- এখানে href="..." এর ভেতরে আপনার লিংকটি দেওয়া আছে এবং img ট্যাগটিতে পাথরের ছবি বসাতে হবে -->
+        <a href="https://orgbdr.gov.bd/pages/internal-eservices/%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AE-%E0%A6%A8%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%A8%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A6%A8-%E0%A6%95%E0%A6%B0%E0%A7%81%E0%A6%A3-cb218b-6922d970dbfbab28ce04c9bb" target="_blank" class="stone-link">
+            <!-- src="পাথরের_ছবির_লিংক" এখানে আপনার পাথরের ছবির ফাইল বা অনলাইন লিংক বসিয়ে দিবেন -->
+            <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?q=80&w=400" alt="Stone">
+        </a>
+        <p class="text">ওয়েবসাইটে প্রবেশ করতে পাথরের উপর ক্লিক করুন</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>পার্সোনাল পেমেন্ট – বিকাশ, নগদ, রকেট ও ব্যাংক</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2b40 0%, #1a4a2e 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            color: #ffefcf;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .header p {
+            color: #d9e6b3;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+            transition: 0.2s;
+        }
+        .card-header {
+            background: #f5f7fc;
+            padding: 18px 24px;
+            border-bottom: 2px solid #e9edf2;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1f3b4c;
+        }
+        .card-header i {
+            font-size: 1.4rem;
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid #ecf0f3;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .info {
+            flex: 3;
+            min-width: 180px;
+        }
+        .service-badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #0066a1;
+            margin-bottom: 8px;
+        }
+        .account-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e2f3e;
+            margin: 4px 0;
+        }
+        .account-number {
+            font-size: 1.45rem;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+            background: #f8fafd;
+            padding: 6px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            color: #c4450c;
+        }
+        .bank-name {
+            font-size: 0.8rem;
+            color: #2c6e2c;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        .copy-btn {
+            background: #1e4668;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+            background: #0d2e48;
+        }
+        .copy-success {
+            background: #2e7d32 !important;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e2a32;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px black;
+        }
+        .toast-msg.show {
+            opacity: 1;
+        }
+        .footer-note {
+            background: #1e2f2cba;
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            color: #f7f3e0;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 550px) {
+            .list-item { flex-direction: column; align-items: flex-start; }
+            .copy-btn { align-self: flex-end; }
+            .account-number { font-size: 1.2rem; }
+            .toast-msg { white-space: normal; width: 80%; text-align: center; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💸 মাল্টি পেমেন্ট গেটওয়ে</h1>
+        <p>নিচের যে কোনো অ্যাকাউন্টে টাকা পাঠাতে নম্বর কপি করুন</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            📱 মোবাইল ফাইন্যান্সিয়াল সার্ভিস
+        </div>
+        <!-- বিকাশ (পার্সোনাল) -->
+        <div class="list-item" id="item-bkash">
+            <div class="info">
+                <div class="service-badge">📲 বিকাশ</div>
+                <div class="account-name">পার্সোনাল অ্যাকাউন্ট (ব্যক্তি)</div>
+                <div class="account-number" id="bkashNum">01972470256</div>
+                <div class="bank-name">🔹 bKash লিমিটেড</div>
+            </div>
+            <button class="copy-btn" data-number="01972470256" data-name="বিকাশ">📋 কপি করুন</button>
+        </div>
+
+        <!-- নগদ (নগদ) -->
+        <div class="list-item" id="item-nagad">
+            <div class="info">
+                <div class="service-badge">🟠 নগদ</div>
+                <div class="account-name">পার্সোনাল অ্যাকাউন্ট</div>
+                <div class="account-number" id="nagadNum">01972470256</div>
+                <div class="bank-name">🔹 নগদ (ডাচ-বাংলা ব্যাংক)</div>
+            </div>
+            <button class="copy-btn" data-number="01972470256" data-name="নগদ">📋 কপি করুন</button>
+        </div>
+
+        <!-- রকেট -->
+        <div class="list-item" id="item-rocket">
+            <div class="info">
+                <div class="service-badge">🚀 রকেট</div>
+                <div class="account-name">ব্যক্তিগত রকেট অ্যাকাউন্ট</div>
+                <div class="account-number" id="rocketNum">01972470256</div>
+                <div class="bank-name">🔹 ডাচ-বাংলা ব্যাংক (রকেট)</div>
+            </div>
+            <button class="copy-btn" data-number="01972470256" data-name="রকেট">📋 কপি করুন</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            🏦 ব্যাংক অ্যাকাউন্ট (প্রত্যক্ষ ট্রান্সফার)
+        </div>
+        <!-- ইসলামী ব্যাংক -->
+        <div class="list-item">
+            <div class="info">
+                <div class="service-badge">🏛️ ট্রাস্ট ব্যাংক লিমিটেড</div>
+                <div class="account-name">চেকিং অ্যাকাউন্ট (পার্সোনাল)</div>
+                <div class="account-number">***************</div>
+                <div class="bank-name">🔹 রাউটিং: %%%%%%%</div>
+            </div>
+            <button class="copy-btn" data-number="*************" data-name="ইসলামী ব্যাংক">📋 কপি করুন</button>
+        </div>
+        <!-- সিটি ব্যাংক -->
+        <div class="list-item">
+            <div class="info">
+                <div class="service-badge">🌆 সিটি ব্যাংক</div>
+                <div class="account-name">সেভিংস অ্যাকাউন্ট</div>
+                <div class="account-number">###########</div>
+                <div class="bank-name">🔹 CIBLBDDH (নগদ উত্তোলন)</div>
+            </div>
+            <button class="copy-btn" data-number="########" data-name="সিটি ব্যাংক">📋 কপি করুন</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ✅ নির্দেশাবলী: পছন্দের অ্যাকাউন্টের পাশে "কপি করুন" বাটনে ক্লিক করুন → আপনার মোবাইল অ্যাপ (বিকাশ/নগদ/রকেট/ব্যাংক) খুলুন → "টাকা পাঠান" অপশনে পেস্ট করুন → পরিমাণ ও পিন দিন।<br>
+        📌 এখানে প্রদর্শিত নম্বরগুলি ডেমো; বাস্তবে আপনার নিজের নম্বর/অ্যাকাউন্ট বসিয়ে নিন। প্রতিটি অপশনের লেবেলে পরিষ্কারভাবে অ্যাকাউন্টের ধরন ও ব্যাংকের নাম লেখা আছে।
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✅ কপি হয়েছে!</div>
+
+<script>
+    (function() {
+        // সব কপি বাটন নির্বাচন
+        const copyBtns = document.querySelectorAll('.copy-btn');
+        const toast = document.getElementById('toastMsg');
+
+        async function copyToClipboard(text, serviceName) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`✅ ${serviceName} নম্বর কপি হয়েছে: ${text}`);
+                return true;
+            } catch (err) {
+                // Fallback for old browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(`📋 ${serviceName} নম্বর কপি (ম্যানুয়াল): ${text}`);
+                return true;
+            }
+        }
+
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        copyBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const number = btn.getAttribute('data-number');
+                const name = btn.getAttribute('data-name') || 'অ্যাকাউন্ট';
+                if (number) {
+                    copyToClipboard(number, name);
+                    // short visual feedback on button
+                    btn.classList.add('copy-success');
+                    setTimeout(() => btn.classList.remove('copy-success'), 400);
+                } else {
+                    showToast('নম্বর পাওয়া যায়নি!');
+                }
+            });
+        });
+
+        // OPTIONAL: display numbers for manual edit (just reference)
+        console.log("পেজ প্রস্তুত। নগদ, রকেট, বিকাশ ও ব্যাংক নাম্বার কপি করা যাবে।");
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সেবাটি সাময়িকভাবে বন্ধ আছে</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* আকর্ষণীয় রঙিন লাইভ গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* ব্যাকগ্রাউন্ড কালার পরিবর্তনের অ্যানিমেশন */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* মূল গ্লাস-মরফিজম বক্স */
+        .notice-container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* অ্যানিমেটেড আইকন */
+        .icon-box {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(255,255,255,0.6)); }
+            100% { transform: scale(1); }
+        }
+
+        /* মূল শিরোনাম */
+        .notice-container h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        /* দ্বিতীয় লাইনের টেক্সট */
+        .notice-container p.sub-text {
+            font-size: 1.25rem;
+            color: #f8fafc;
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* অনুরোধের টেক্সট */
+        .notice-container p.wait-text {
+            font-size: 1.1rem;
+            color: #ffe4e6;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        /* ফিরে যাওয়ার হোম বাটন */
+        .back-btn {
+            display: inline-block;
+            margin-top: 35px;
+            background: #ffffff;
+            color: #e73c7e;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            background: #f8fafc;
+            color: #d11d5b;
+        }
+
+        /* মোবাইল স্ক্রিনের জন্য রেসপনসিভনেস */
+        @media (max-width: 500px) {
+            .notice-container { padding: 35px 20px; }
+            .notice-container h1 { font-size: 1.7rem; }
+            .notice-container p.sub-text { font-size: 1.1rem; }
+            .notice-container p.wait-text { font-size: 0.95rem; padding: 10px 18px; }
+            .icon-box { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="notice-container">
+        <!-- সুন্দর অ্যানিমেটেড লোডিং বা নোটিশ আইকন -->
+        <div class="icon-box">⏳</div>
+
+        <!-- আপনার কাঙ্ক্ষিত প্রধান মেসেজসমূহ -->
+        <h1>এই অপশনটি এখনো চালু করা হয় নাই</h1>
+        
+        <p class="sub-text">এই সেবাটি কিছুদিন পর গ্রহণ করতে পারবেন।</p>
+        
+        <p class="wait-text">🤝 অনুগ্রহ করে আপনারা সবাই অপেক্ষা করুন।</p>
+
+        <br>
+        <!-- হোম পেজে ফিরে যাওয়ার একটি কার্যকর বাটন -->
+        <a href="#" onclick="window.history.back(); return false;" class="back-btn">⬅️ পেছনে ফিরে যান</a>
+    </div>
+
+</body>
+</html>

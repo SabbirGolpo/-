@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রতিরক্ষা ও আইনশৃঙ্খলা বাহিনী অনলাইন পোর্টাল</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e1e38 0%, #0c0c14 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* মূল কার্ড কন্টেইনার */
+        .portal-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 950px;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* আকর্ষণীয় হেডার */
+        .portal-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .portal-header h2 {
+            font-size: 2.3rem;
+            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .portal-header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* আধুনিক টেবিল সিস্টেম */
+        .fancy-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 10px;
+        }
+
+        .fancy-table th {
+            color: #00f2fe;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px 20px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .fancy-table tr.table-row {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* রাউন্ডেড কর্নার */
+        .fancy-table tr.table-row td:first-child {
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px;
+        }
+        .fancy-table tr.table-row td:last-child {
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+
+        /* হোভার এফেক্ট */
+        .fancy-table tr.table-row:hover {
+            background: rgba(255, 255, 255, 0.09);
+            transform: scale(1.015);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.1);
+        }
+
+        .fancy-table td {
+            padding: 15px 20px;
+            vertical-align: middle;
+        }
+
+        /* লগো এবং নামের এলাইনমেন্ট */
+        .name-td {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .force-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .desc-text {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        /* প্রিমিয়াম বাটন ডিজাইন */
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #0c0c14;
+            padding: 10px 22px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.6);
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        /* ভিন্ন বাটন কালার কোডিং */
+        .row-police .action-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        .row-police .action-btn:hover {
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        .row-modc .action-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        .row-modc .action-btn:hover {
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.6);
+        }
+
+        .row-circular .action-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+        .row-circular .action-btn:hover {
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        /* রেসপনসিভনেস (মোবাইল ডিভাইসের জন্য) */
+        @media (max-width: 768px) {
+            .portal-container { padding: 20px; }
+            .portal-header h2 { font-size: 1.7rem; }
+            
+            .fancy-table, .fancy-table thead, .fancy-table tbody, .fancy-table th, .fancy-table td, .fancy-table tr { 
+                display: block; 
+            }
+            .fancy-table thead { display: none; }
+            
+            .fancy-table tr.table-row {
+                margin-bottom: 15px;
+                padding: 15px;
+            }
+            .fancy-table td {
+                padding: 8px 0;
+                text-align: center;
+            }
+            .name-td { justify-content: center; flex-direction: column; gap: 8px; }
+            .action-btn { width: 100%; margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <!-- হেডার সেকশন -->
+        <div class="portal-header">
+            <h2>প্রতিরক্ষা ও আইনশৃঙ্খলা বাহিনী পোর্টাল</h2>
+            <p>সরাসরি অফিশিয়াল সাইটে প্রবেশ ও আবেদনের জন্য নিচের লিংকে ক্লিক করুন</p>
+        </div>
+
+        <!-- টেবিল শুরু -->
+        <table class="fancy-table">
+            <thead>
+                <tr>
+                    <th>বাহিনীর নাম</th>
+                    <th>কার্যক্রম / বিবরণ</th>
+                    <th>অনলাইন লিংক</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- ১. বাংলাদেশ সেনাবাহিনী -->
+                <tr class="table-row">
+                    <td>
+                        <div class="name-td">
+                            <img src="https://i.im.ge/2026/06/12/QMwUXrC.th.png" alt="Army Logo" class="logo-img">
+                            <span class="force-name">বাংলাদেশ সেনাবাহিনী</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">অফিশিয়াল ওয়েবসাইট ও তথ্য পোর্টাল</span></td>
+                    <td><a href="https://www.army.mil.bd/" target="_blank" class="action-btn">ওয়েবসাইটে যান ➔</a></td>
+                </tr>
+
+                <!-- ২. বাংলাদেশ নৌবাহিনী -->
+                <tr class="table-row">
+                    <td>
+                        <div class="name-td">
+                            <img src="https://i.im.ge/2026/06/12/QMwUOI1.th.png" alt="Navy Logo" class="logo-img">
+                            <span class="force-name">বাংলাদেশ নৌবাহিনী</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">নৌবাহিনীতে যোগদান ও অনলাইন আবেদন</span></td>
+                    <td><a href="https://joinnavy.navy.mil.bd/" target="_blank" class="action-btn">আবেদন করুন ➔</a></td>
+                </tr>
+
+                <!-- ৩. বাংলাদেশ বিমান বাহিনী -->
+                <tr class="table-row">
+                    <td>
+                        <div class="name-td">
+                            <img src="https://i.im.ge/2026/06/12/QMwUddr.th.png" alt="Air Force Logo" class="logo-img">
+                            <span class="force-name">বাংলাদেশ বিমান বাহিনী</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">অফিশিয়াল ক্যারিয়ার ও ইনফো পোর্টাল</span></td>
+                    <td><a href="https://baf.mil.bd/index.php" target="_blank" class="action-btn">ওয়েবসাইটে যান ➔</a></td>
+                </tr>
+
+                <!-- ৪. বাংলাদেশ পুলিশ (নতুন সংযোজন) -->
+                <tr class="table-row row-police">
+                    <td>
+                        <div class="name-td">
+                            <img src="https://i.im.ge/2026/06/12/QMwUD5c.th.png" alt="Police Logo" class="logo-img">
+                            <span class="force-name">বাংলাদেশ পুলিশ</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">বাংলাদেশ পুলিশ অফিশিয়াল ওয়েবসাইট</span></td>
+                    <td><a href="https://www.police.gov.bd/" target="_blank" class="action-btn">ওয়েবসাইটে যান ➔</a></td>
+                </tr>
+
+                <!-- ৫. এমওডিসি -->
+                <tr class="table-row row-modc">
+                    <td>
+                        <div class="name-td">
+                            <img src="https://i.im.ge/2026/06/12/QMwU0JJ.th.png" alt="MODC Logo" class="logo-img">
+                            <span class="force-name">এমওডিসি (MODC)</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">টেলিটক অনলাইন আবেদন ফরম ও নিয়োগ</span></td>
+                    <td><a href="http://modc.teletalk.com.bd/" target="_blank" class="action-btn">আবেদন ফরম ➔</a></td>
+                </tr>
+
+                <!-- ৬. চাকরির সার্কুলার বিস্তারিত -->
+                <tr class="table-row row-circular">
+                    <td>
+                        <div class="name-td">
+                            <div class="logo-img" style="display:flex; justify-content:center; align-items:center; font-size:1.2rem;">📄</div>
+                            <span class="force-name">নিয়োগ বিজ্ঞপ্তি বিস্তারিত</span>
+                        </div>
+                    </td>
+                    <td><span class="desc-text">বাহিনীসমূহের জব সার্কুলার তথ্য</span></td>
+                    <td><a href="https://studyonlinebd.com/user/jobs-circular-details/?id=24784" target="_blank" class="action-btn">সার্কুলার দেখুন ➔</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
